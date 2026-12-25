@@ -16,7 +16,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
-import { getBookingIntent, INTEREST_SUBHEADINGS } from "@/lib/booking";
+import { getBookingIntent } from "@/lib/booking";
 import {
   buildCalendarLinks,
   formatTimeInZone,
@@ -28,8 +28,8 @@ import {
   MEETING_DURATION_MINUTES,
 } from "@/lib/calendar";
 
-const DEFAULT_SUBHEADING =
-  "Pick a time that works for you. We’ll handle the rest.";
+const SUBHEADING =
+  "Pick a time and we’ll talk about your business and the jobs you want more of.";
 
 const rdpDefaultClassNames = getDefaultClassNames();
 
@@ -42,7 +42,6 @@ export default function BookingCalendar() {
   const sourceRef = useRef<string | null>(null);
   const industryRef = useRef<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  const [subheading, setSubheading] = useState(DEFAULT_SUBHEADING);
   const [timezone, setTimezone] = useState<string | null>(null);
 
   useEffect(() => {
@@ -80,10 +79,6 @@ export default function BookingCalendar() {
     interestRef.current = resolvedInterest;
     sourceRef.current = resolvedSource;
     industryRef.current = resolvedIndustry;
-
-    if (resolvedInterest && INTEREST_SUBHEADINGS[resolvedInterest as keyof typeof INTEREST_SUBHEADINGS]) {
-      setSubheading(INTEREST_SUBHEADINGS[resolvedInterest as keyof typeof INTEREST_SUBHEADINGS]);
-    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -239,7 +234,7 @@ export default function BookingCalendar() {
         <div className="text-center mb-6 animate-appear">
           <h1 className="text-3xl sm:text-4xl font-semibold mb-4">Book a Call</h1>
           <p className="text-muted-foreground text-lg max-w-[540px] mx-auto text-balance">
-            {subheading}
+            {SUBHEADING}
           </p>
         </div>
 
@@ -369,9 +364,9 @@ export default function BookingCalendar() {
                 </div>
 
                 <div className="lg:flex-1 lg:min-w-0 lg:border-l lg:border-border lg:pl-8 pt-6 lg:pt-0 border-t lg:border-t-0 border-border">
-                  <h3 className="font-medium mb-4 text-xs text-muted-foreground uppercase tracking-wider text-center lg:text-left">
+                  <h2 className="font-medium mb-4 text-xs text-muted-foreground uppercase tracking-wider text-center lg:text-left">
                     {selectedDate ? format(selectedDate, "MMMM d") : "Available Times"}
-                  </h3>
+                  </h2>
 
                   {loadingSlots ? (
                     <div className="flex justify-center py-8">

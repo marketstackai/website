@@ -1,10 +1,11 @@
 export const siteConfig = {
   name: "Market Stack",
   url: "https://marketstack.ai",
+  title: "Websites That Generate Leads",
+  bookUrl: "/book",
   auditUrl: "/audit",
-  ogImage: "/og.jpg",
   description:
-    "We implement AI-powered systems and agentic workflows to streamline pipelines and eliminate bottlenecks for small businesses.",
+    "We build websites that generate leads for owner-led local service businesses. One build, $2,000. Book a call to talk through yours.",
   links: {
     twitter: "https://x.com/xteddybenz",
     github: "https://github.com/teddybenzdev",

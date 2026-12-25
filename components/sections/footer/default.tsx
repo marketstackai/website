@@ -32,14 +32,15 @@ export default function FooterSection({
       links: [
         { text: "LinkedIn", href: siteConfig.links.linkedin },
         { text: "X / Twitter", href: siteConfig.links.twitter },
-        { text: "GitHub", href: siteConfig.links.github },
       ],
     },
     {
-      title: "Platform",
+      title: "Website",
       links: [
-        { text: "Services", href: "/services" },
-        { text: "AI Audit", href: "/audit" },
+        { text: "What you get", href: "/#included" },
+        { text: "How it works", href: "/#how-it-works" },
+        { text: "Price", href: "/#price" },
+        { text: "Book a Call", href: siteConfig.bookUrl },
       ],
     },
   ],
@@ -55,6 +56,9 @@ export default function FooterSection({
       <div className="max-w-container mx-auto">
         <Footer>
           <FooterContent>
+            <p className="col-span-2 max-w-[260px] text-lg leading-snug font-semibold text-balance sm:col-span-1 md:col-span-2">
+              We build websites that generate leads.
+            </p>
             {columns.map((column, index) => (
               <FooterColumn key={index}>
                 <h3 className="text-md pt-1 font-semibold">{column.title}</h3>

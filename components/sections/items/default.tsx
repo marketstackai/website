@@ -1,72 +1,67 @@
-import {
-  BotIcon,
-  PlugIcon,
-  ActivityIcon,
-  ScalingIcon,
-  RefreshCwIcon,
-} from "lucide-react";
 import { Item, ItemIcon, ItemTitle, ItemDescription } from "../../ui/item";
 import { Section } from "../../ui/section";
-import { ReactNode } from "react";
 
 interface ItemProps {
   title: string;
   description: string;
-  icon: ReactNode;
 }
 
 interface ItemsProps {
   title?: string;
+  description?: string;
   items?: ItemProps[] | false;
 }
 
 export default function Items({
-  title = "Systems that work while you sleep",
+  title = "Every page is built to get you the call",
+  description = "The pages are also structured so Google and AI assistants can read what you do and where you do it.",
   items = [
     {
-      title: "Agentic Workflows",
+      title: "What you do, and where",
       description:
-        "AI agents that execute complex multi-step processes autonomously",
-      icon: <BotIcon className="size-5 stroke-1" />,
+        "The first line names your service and your area, so visitors know they are in the right place.",
     },
     {
-      title: "Custom Integrations",
+      title: "A number they can tap",
       description:
-        "Connect your existing data and tools into one seamless, automated system",
-      icon: <PlugIcon className="size-5 stroke-1" />,
+        "Your phone number sits at the top of the page, one tap away on a phone.",
     },
     {
-      title: "Scalable Architecture",
+      title: "A short form",
       description:
-        "Systems engineered to grow with your business",
-      icon: <ScalingIcon className="size-5 stroke-1" />,
+        "Name, number and what they need. Quick enough to fill in on a phone.",
     },
     {
-      title: "Real-Time Monitoring",
+      title: "Service pages",
       description:
-        "Live dashboards for every automated process — full visibility, zero surprises",
-      icon: <ActivityIcon className="size-5 stroke-1" />,
+        "Each one answers what people want to know before they call you.",
     },
     {
-      title: "Continuous Optimization",
+      title: "Location pages",
       description:
-        "Learns from your operations and improves processes over time",
-      icon: <RefreshCwIcon className="size-5 stroke-1" />,
+        "Pages for the towns you work in, not only the one you are based in.",
     },
   ],
 }: ItemsProps) {
   return (
-    <Section className="py-8 sm:py-16 md:py-20 px-1 sm:px-4">
+    <Section id="included" className="scroll-mt-16 px-4 py-8 sm:py-16 md:py-20">
       <div className="max-w-container mx-auto flex flex-col items-center gap-6 sm:gap-20">
-        <h2 className="max-w-4xl text-center text-3xl leading-tight font-semibold sm:text-5xl sm:leading-tight">
-          {title}
-        </h2>
+        <div className="flex flex-col items-center gap-6 text-center">
+          <h2 className="max-w-4xl text-3xl leading-tight font-semibold text-balance sm:text-5xl sm:leading-tight">
+            {title}
+          </h2>
+          <p className="text-muted-foreground max-w-2xl text-lg text-balance">
+            {description}
+          </p>
+        </div>
         {items !== false && items.length > 0 && (
           <div className="grid w-full auto-rows-fr grid-cols-1 gap-0 sm:grid-cols-2 lg:grid-cols-5 sm:gap-4">
             {items.map((item, index) => (
               <Item key={index}>
                 <ItemTitle className="flex items-center gap-2">
-                  <ItemIcon>{item.icon}</ItemIcon>
+                  <ItemIcon className="border-brand/60 bg-brand/20 size-5 shrink-0 justify-center rounded-full border text-[11px]">
+                    {index + 1}
+                  </ItemIcon>
                   {item.title}
                 </ItemTitle>
                 <ItemDescription>{item.description}</ItemDescription>

@@ -85,7 +85,7 @@ export function PricingColumn({
             </p>
           </div>
         </div>
-        <div className="flex flex-row items-center gap-3">
+        <div className="flex flex-row flex-wrap items-center gap-3">
           <div className="flex items-start gap-1">
             {hasNumericPrice && (
               <span className="text-muted-foreground text-2xl font-bold mt-1">$</span>

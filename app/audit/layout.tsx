@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Audit",
+  title: "Your Audit Report",
+  robots: { index: false },
 };
 
 export default function AuditLayout({ children }: { children: React.ReactNode }) {

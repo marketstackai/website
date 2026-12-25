@@ -7,25 +7,15 @@ import { siteConfig } from "../config/site";
 
 export const metadata: Metadata = {
   title: {
-    default: siteConfig.name,
+    default: `${siteConfig.title} | ${siteConfig.name}`,
     template: `%s | ${siteConfig.name}`,
   },
   metadataBase: new URL(siteConfig.url),
   description: siteConfig.description,
-  keywords: [
-    "AI automation",
-    "agentic workflows",
-    "small business automation",
-    "pipeline optimization",
-    "process automation",
-    "AI agents",
-    "workflow automation",
-    "operational efficiency",
-  ],
   authors: [
     {
       name: "Teddy Benz",
-      url: "https://teddybenz.dev",
+      url: "https://teddybenz.com",
     },
   ],
   creator: "teddybenz",
@@ -33,23 +23,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteConfig.url,
-    title: siteConfig.name,
+    title: siteConfig.title,
     description: siteConfig.description,
     siteName: siteConfig.name,
-    images: [
-      {
-        url: siteConfig.ogImage,
-        width: 1200,
-        height: 630,
-        alt: siteConfig.name,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.name,
+    title: siteConfig.title,
     description: siteConfig.description,
-    images: [siteConfig.ogImage],
     creator: "@xteddybenz",
   },
   icons: {

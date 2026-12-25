@@ -1,12 +1,14 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Navbar from "@/components/sections/navbar/default";
 import Footer from "@/components/sections/footer/default";
 import BookingCalendar from "./booking-calendar";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Book a Call",
   description:
-    "Schedule a discovery call to discuss AI-powered systems for your business.",
+    "Book a 30-minute call about a website that generates leads for your local service business. $2,000 for the build.",
+  alternates: { canonical: "/book" },
 };
 
 export default function BookPage() {
@@ -21,7 +23,7 @@ export default function BookPage() {
                 Book a Call
               </h1>
               <p className="text-muted-foreground text-lg">
-                Pick a time that works for you. We&apos;ll handle the rest.
+                Pick a time and we&apos;ll talk about your business and the jobs you want more of.
               </p>
             </div>
             <div className="rounded-2xl max-w-[90%] mx-auto">
