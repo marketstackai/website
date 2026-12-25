@@ -13,10 +13,9 @@ import type { AuditResults, AdjustableParams } from "@/lib/audit/types";
 interface AuditResultsViewProps {
   results: AuditResults;
   email: string;
-  onStartOver: () => void;
 }
 
-export function AuditResultsView({ results, email, onStartOver }: AuditResultsViewProps) {
+export function AuditResultsView({ results, email }: AuditResultsViewProps) {
   const defaults: AdjustableParams = {
     leads: results.leads ?? 0,
     leakRate: results.leakRate ?? 0,
@@ -68,12 +67,7 @@ export function AuditResultsView({ results, email, onStartOver }: AuditResultsVi
 
           <QuickWinsSection quickWins={results.quickWins} />
 
-          <CTAFooter
-            recommendedPackage={results.recommendedPackage}
-            tierLabel={results.tierLabel}
-            email={email}
-            onStartOver={onStartOver}
-          />
+          <CTAFooter email={email} />
         </div>
       </div>
     </TooltipProvider>

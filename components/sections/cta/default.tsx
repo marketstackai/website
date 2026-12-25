@@ -2,7 +2,7 @@ import { Section } from "../../ui/section";
 import { Button } from "../../ui/button";
 import Glow from "../../ui/glow";
 import { ArrowUpRight } from "lucide-react";
-import { AuditLink } from "../../ui/audit-link";
+import { BookingLink } from "../../ui/booking-link";
 
 interface CTAProps {
   title?: string;
@@ -12,10 +12,10 @@ interface CTAProps {
 }
 
 export default function CTA({
-  title = "Ready to eliminate your bottlenecks?",
+  title = "Want a website that brings in calls?",
   industry,
-  interest,
-  subtext = "AI Readiness Report",
+  interest = "website",
+  subtext = "A 30-minute call about your business and the jobs you want more of.",
 }: CTAProps) {
   return (
     <Section className="group relative overflow-hidden">
@@ -25,10 +25,10 @@ export default function CTA({
         </h2>
         <div className="flex flex-col items-center gap-4">
           <Button size="lg" asChild className="group">
-            <AuditLink industry={industry} interest={interest} className="flex items-center gap-1">
-              Start Your AI Audit
+            <BookingLink industry={industry} interest={interest} className="flex items-center gap-1">
+              Book a Call
               <ArrowUpRight className="ml-2 size-4" />
-            </AuditLink>
+            </BookingLink>
           </Button>
           {subtext && (
             <p className="text-muted-foreground animate-appear text-sm delay-300">

@@ -14,6 +14,7 @@ import {
 const RUN = process.env.RUN_GHL_TESTS === "1" || process.env.RUN_GHL_TESTS === "true";
 
 test.describe("audit funnel — end-to-end via GHL tracker", () => {
+  test.skip(true, "The audit funnel is retired: /audit and /audit/start redirect to the home page");
   test.skip(!RUN, "RUN_GHL_TESTS not set");
 
   test.beforeAll(() => {

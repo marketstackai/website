@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/sections/navbar/default";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "What Market Stack collects when you book a call, and how we use it.",
+  alternates: { canonical: "/privacy" },
+};
 import Footer from "@/components/sections/footer/default";
 import { Section } from "@/components/ui/section";
 
@@ -18,12 +22,12 @@ export default function PrivacyPolicy() {
 
         <h2 className="text-2xl font-semibold mt-8 mb-4">1. Information We Collect</h2>
         <p className="text-muted-foreground mb-4">
-          When you use Market Stack&apos;s services, or book an audit, we may collect information such as your name, email address, company name, and details about your business operations. This information is solely used to provide you with relevant automation strategies and services.
+          When you use Market Stack&apos;s services, or book a call, we may collect information such as your name, email address, company name, and details about your business operations. This information is solely used to provide you with our services.
         </p>
 
         <h2 className="text-2xl font-semibold mt-8 mb-4">2. How We Use Your Information</h2>
         <p className="text-muted-foreground mb-4">
-          We use the information we collect to understand your operational bottlenecks, design custom solutions, communicate with you regarding your audit, and improve our services.
+          We use the information we collect to understand your business, design and build your website, communicate with you about your project, and improve our services.
         </p>
 
         <h2 className="text-2xl font-semibold mt-8 mb-4">3. Data Sharing and Protection</h2>

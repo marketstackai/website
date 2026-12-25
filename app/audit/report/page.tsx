@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect, useState, Suspense } from "react";
 import { computeResults } from "@/lib/audit/engine";
@@ -22,7 +23,7 @@ function ReportContent() {
 
   useEffect(() => {
     if (!id) {
-      router.replace("/audit/start");
+      router.replace("/");
       return;
     }
 
@@ -96,15 +97,12 @@ function ReportContent() {
             <span className="text-2xl">!</span>
           </div>
           <h1 className="text-2xl font-semibold">{state.message}</h1>
-          <button
-            onClick={() => {
-              sessionStorage.clear();
-              window.location.href = "/audit/start";
-            }}
-            className="text-brand font-medium hover:underline underline-offset-4 cursor-pointer"
+          <Link
+            href="/"
+            className="text-brand font-medium hover:underline underline-offset-4"
           >
-            Start a new audit
-          </button>
+            Go to the home page
+          </Link>
         </div>
       </div>
     );
@@ -114,11 +112,6 @@ function ReportContent() {
     <AuditResultsView
       results={state.results}
       email={state.email}
-      onStartOver={() => {
-        sessionStorage.removeItem("ms_audit_contact");
-        sessionStorage.removeItem("ms_audit_step");
-        window.location.href = "/audit/start";
-      }}
     />
   );
 }

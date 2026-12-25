@@ -1,83 +1,27 @@
-import { Button, type ButtonProps } from "../../ui/button";
-import { Badge } from "../../ui/badge";
+import { Button } from "../../ui/button";
 import { ArrowUpRight } from "lucide-react";
 import { Section } from "../../ui/section";
 import { Mockup, MockupFrame } from "../../ui/mockup";
 import Glow from "../../ui/glow";
-import { siteConfig } from "@/config/site";
 import { ReactNode } from "react";
-import Link from "next/link";
-import Screenshot from "../../ui/screenshot";
-
-interface HeroButtonProps {
-  href: string;
-  text: string;
-  variant?: ButtonProps["variant"];
-  icon?: ReactNode;
-  iconRight?: ReactNode;
-}
+import { BookingLink } from "../../ui/booking-link";
+import PageLayout from "./page-layout";
 
 interface HeroProps {
   title?: string;
   description?: string;
   mockup?: ReactNode | false;
   badge?: ReactNode | false;
-  buttons?: HeroButtonProps[] | false;
-}
-
-function isInternalHref(href: string) {
-  return href.startsWith("/");
 }
 
 export default function Hero({
-  title = "AI-Powered Systems for Smarter Operations",
-  description = "We build agentic workflows that automate pipelines, eliminate bottlenecks, and give small businesses the operational edge of enterprises.",
-  mockup = (
-    <Screenshot
-      srcLight="/app-light.png"
-      srcDark="/app-dark.png"
-      alt="Market Stack platform preview"
-      width={1248}
-      height={765}
-      priority
-      className="h-auto w-full"
-    />
-  ),
-  badge = (
-    <Badge variant="outline" className="animate-appear">
-      <span className="text-muted-foreground">
-        Now Offering Free AI Audits
-      </span>
-      {isInternalHref(siteConfig.auditUrl) ? (
-        <Link
-          href={siteConfig.auditUrl}
-          className="hover:text-brand flex items-center gap-1 transition-colors"
-        >
-          Start
-          <ArrowUpRight className="size-3" />
-        </Link>
-      ) : (
-        <a
-          href={siteConfig.auditUrl}
-          className="hover:text-brand flex items-center gap-1 transition-colors"
-        >
-          Start
-          <ArrowUpRight className="size-3" />
-        </a>
-      )}
-    </Badge>
-  ),
-  buttons = [
-    {
-      href: `${siteConfig.auditUrl}`,
-      text: "Start Your AI Audit",
-      variant: "default" as const,
-      iconRight: <ArrowUpRight className="ml-2 size-4" />,
-    },
-  ],
+  title = "We build websites that generate leads",
+  description = "For local service businesses with no website, or one that has never brought in a job. One build, $2,000, and we handle the technical side.",
+  mockup = <PageLayout />,
+  badge = false,
 }: HeroProps) {
   return (
-    <Section className="fade-bottom overflow-hidden pb-0 sm:pb-0 md:pb-0">
+    <Section className="overflow-hidden pb-8 sm:pb-12">
       <div className="max-w-container mx-auto flex flex-col gap-12 sm:gap-24">
         <div className="flex flex-col items-center gap-6 text-center sm:gap-12">
           {badge !== false && badge}
@@ -87,32 +31,14 @@ export default function Hero({
           <p className="text-md animate-appear text-muted-foreground relative z-10 max-w-[740px] font-medium text-balance opacity-0 delay-100 sm:text-xl">
             {description}
           </p>
-          {buttons !== false && buttons.length > 0 && (
-            <div className="animate-appear relative z-10 flex justify-center gap-4 opacity-0 delay-300">
-              {buttons.map((button, index) => (
-                <Button
-                  key={index}
-                  variant={button.variant || "default"}
-                  size="lg"
-                  asChild
-                >
-                  {isInternalHref(button.href) ? (
-                    <Link href={button.href}>
-                      {button.icon}
-                      {button.text}
-                      {button.iconRight}
-                    </Link>
-                  ) : (
-                    <a href={button.href}>
-                      {button.icon}
-                      {button.text}
-                      {button.iconRight}
-                    </a>
-                  )}
-                </Button>
-              ))}
-            </div>
-          )}
+          <div className="animate-appear relative z-10 flex justify-center opacity-0 delay-300">
+            <Button size="lg" asChild>
+              <BookingLink interest="website">
+                Book a Call
+                <ArrowUpRight className="ml-2 size-4" />
+              </BookingLink>
+            </Button>
+          </div>
           {mockup !== false && (
             <div className="relative w-full pt-12">
               <MockupFrame
@@ -126,6 +52,9 @@ export default function Hero({
                   {mockup}
                 </Mockup>
               </MockupFrame>
+              <p className="text-muted-foreground animate-appear relative z-10 mt-4 text-sm opacity-0 delay-700">
+                Example layout, not a client site.
+              </p>
               <Glow
                 variant="top"
                 className="animate-appear-zoom opacity-0 delay-1000"

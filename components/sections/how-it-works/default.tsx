@@ -3,8 +3,8 @@
 import { Section } from "../../ui/section";
 import { Card, CardHeader, CardTitle, CardContent } from "../../ui/card";
 import { Button } from "../../ui/button";
-import { ArrowRightIcon, Search, Wrench, TrendingUp } from "lucide-react";
-import Link from "next/link";
+import { ArrowUpRight, MessageCircle, PhoneIncoming, Wrench } from "lucide-react";
+import { BookingLink } from "../../ui/booking-link";
 import type { CSSProperties, PointerEvent } from "react";
 
 const glowStyle: CSSProperties = {
@@ -25,12 +25,12 @@ function onGlowLeave(e: PointerEvent<HTMLDivElement>) {
 
 export default function HowItWorks() {
   return (
-    <Section className="py-20 relative">
+    <Section id="how-it-works" className="relative scroll-mt-16 py-20">
       <div className="max-w-container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-3xl font-semibold sm:text-5xl mb-6">How it works</h2>
           <p className="text-muted-foreground text-lg text-balance max-w-2xl mx-auto">
-            We don&apos;t just sell software. We diagnose your bottlenecks, build custom systems, and help you scale intelligently.
+            You know your trade. You shouldn&apos;t have to learn websites too.
           </p>
         </div>
 
@@ -43,13 +43,13 @@ export default function HowItWorks() {
           >
             <CardHeader className="pb-2">
               <CardTitle className="text-xl flex items-center gap-2">
-                <Search className="size-5 text-brand" />
-                1. Diagnose
+                <MessageCircle className="size-5 text-brand" />
+                1. We talk
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground">
-                Map your current lead flow, tech stack, and daily operations to find precisely where you&apos;re leaking revenue.
+                Tell us what you do, where you work and which jobs you want more of. The call takes 30 minutes.
               </p>
             </CardContent>
           </Card>
@@ -63,12 +63,12 @@ export default function HowItWorks() {
             <CardHeader className="pb-2">
               <CardTitle className="text-xl flex items-center gap-2">
                 <Wrench className="size-5 text-brand" />
-                2. Build
+                2. We build
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground">
-               Deploy tailored AI agents and automated workflows designed specifically for the way your team actually works.
+                We design and build the site around those jobs and those towns. You never touch the software.
               </p>
             </CardContent>
           </Card>
@@ -81,13 +81,13 @@ export default function HowItWorks() {
           >
             <CardHeader className="pb-2">
               <CardTitle className="text-xl flex items-center gap-2">
-                <TrendingUp className="size-5 text-brand" />
-                3. Scale
+                <PhoneIncoming className="size-5 text-brand" />
+                3. People contact you
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground">
-                Handle significantly more capacity and capture more revenue without adding headcount.
+                The site goes live. Calls and form fills can be counted, so you can see whether it is doing its job.
               </p>
             </CardContent>
           </Card>
@@ -95,9 +95,10 @@ export default function HowItWorks() {
 
         <div className="flex justify-center">
           <Button size="lg" asChild className="group">
-            <Link href="/services" className="flex items-center gap-2">
-              Explore Our Services <ArrowRightIcon className="size-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
+            <BookingLink interest="website">
+              Book a Call
+              <ArrowUpRight className="ml-2 size-4" />
+            </BookingLink>
           </Button>
         </div>
       </div>

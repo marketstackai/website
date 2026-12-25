@@ -244,3 +244,11 @@ input[type="number"] {
   pointer-events: none;
 }
 
+/* Entrance animations finish at once for people who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-appear,
+  .animate-appear-zoom {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}
